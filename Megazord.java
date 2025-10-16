@@ -1,14 +1,14 @@
 package zordMega;
 import robocode.*;
 import java.awt.Color;
-//banana
+import robocode.AdvancedRobot;
 
 // API help : https://robocode.sourceforge.io/docs/robocode/robocode/Robot.html
 
 /**
  * Megazord - a robot by (your name here)
  */
-public class Megazord extends Robot
+public class Megazord extends AdvancedRobot
 {
 	/**
 	 * run: Megazord's default behavior
@@ -30,11 +30,18 @@ public class Megazord extends Robot
 
 		// Robot main loop
 		while(true) {
-			// Replace the next 4 lines with any behavior you would like
+			// Anda pra frente e volta se chegar perto da parede
 			ahead(100);
-			turnGunRight(360);
-			back(100);
-			turnGunRight(360);
+			double distanciaParede = 100;
+			double Y = getY();
+			double X = getX();
+			double largura = getBattleFieldWidth();
+			double altura = getBattleFieldHeight();
+			if(Y < distanciaParede || X < distanciaParede || X > largura - distanciaParede || Y > altura - distanciaParede) {
+				back(50);
+				turnRight(75);
+				ahead(60);
+			}
 		}
 	}
 
@@ -42,8 +49,7 @@ public class Megazord extends Robot
 	 * onScannedRobot: What to do when you see another robot
 	 */
 	public void onScannedRobot(ScannedRobotEvent e) {
-		// Replace the next line with any behavior you would like
-		fire(1);
+	
 	}
 
 	/**
