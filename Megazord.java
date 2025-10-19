@@ -2,6 +2,7 @@ package zordMega;
 import robocode.*;
 import java.awt.Color;
 import robocode.AdvancedRobot;
+import robocode.util.Utils;
 
 // API help : https://robocode.sourceforge.io/docs/robocode/robocode/Robot.html
 
@@ -20,6 +21,8 @@ public class Megazord extends AdvancedRobot
 		setRadarColor(Color.red);
 		setScanColor(Color.red);
 		setBulletColor(Color.yellow);
+		setAdjustGunForRobotTurn(true);
+       setAdjustRadarForGunTurn(true);
 		
 		// Initialization of the robot should be put here
 
@@ -32,6 +35,7 @@ public class Megazord extends AdvancedRobot
 		while(true) {
 			// Anda pra frente e volta se chegar perto da parede
 			ahead(100);
+			turnRadarRight(360);
 			double distanciaParede = 100;
 			double Y = getY();
 			double X = getX();
@@ -45,12 +49,21 @@ public class Megazord extends AdvancedRobot
 		}
 	}
 
-	/**
-	 * onScannedRobot: What to do when you see another robot
-	 */
 	public void onScannedRobot(ScannedRobotEvent e) {
-	
-	}
+		// Tenta ajustar a mira e a força do adversário dependendo da distância
+		double distancia = e.getDistance();
+      	double angulo = Utils.normalRelativeAngleDegrees(e.getBearing() + (getHeading() - getGunHeading()));
+
+        turnGunRight(angulo);
+
+        if (distancia < 70) {
+            fire(3);
+        } else if (distancia < 100) {
+            fire(2);
+        } else {
+            fire(1);
+        }
+    }
 
 	/**
 	 * onHitByBullet: What to do when you're hit by a bullet
