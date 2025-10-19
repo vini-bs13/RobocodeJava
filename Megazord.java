@@ -34,18 +34,22 @@ public class Megazord extends AdvancedRobot
 		// Robot main loop
 		while(true) {
 			// Anda pra frente e volta se chegar perto da parede
-			ahead(100);
-			turnRadarRight(360);
+			setAhead(90);
+			setTurnRight(9000);
+			execute();
 			double distanciaParede = 100;
 			double Y = getY();
 			double X = getX();
 			double largura = getBattleFieldWidth();
 			double altura = getBattleFieldHeight();
 			if(Y < distanciaParede || X < distanciaParede || X > largura - distanciaParede || Y > altura - distanciaParede) {
-				back(50);
-				turnRight(75);
-				ahead(60);
+				setBack(50);
+				setTurnLeft(75);
+				ahead(90);
+				
 			}
+			
+			
 		}
 	}
 
@@ -78,6 +82,14 @@ public class Megazord extends AdvancedRobot
 	 */
 	public void onHitWall(HitWallEvent e) {
 		// Replace the next line with any behavior you would like
-		back(20);
+		e.getBearing();
+		if (e.getBearing() >= -90 && e.getBearing() <= 90)
+		{
+				back(50);
+		}
+		else
+		{
+			ahead(50);
+		}		
 	}	
 }
