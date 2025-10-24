@@ -74,8 +74,9 @@ public class Megazord extends AdvancedRobot
 	 * onHitByBullet: What to do when you're hit by a bullet
 	 */
 	public void onHitByBullet(HitByBulletEvent e) {
-		// Replace the next line with any behavior you would like
-		back(10);
+		// Gira 90 graus quando atingido
+		turnRight(Utils.normalRelativeAngleDegrees(90-(getHeading()-e.getHeading())));
+		setAhead(60);
 	}
 	
 	/**
