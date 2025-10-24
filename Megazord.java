@@ -35,6 +35,7 @@ public class Megazord extends AdvancedRobot
 		while(true) {
 			// Anda pra frente e volta se chegar perto da parede
 			setAhead(90);
+			setTurnRadarRight(360);
 			setTurnRight(9000);
 			execute();
 			double distanciaParede = 100;
@@ -60,14 +61,14 @@ public class Megazord extends AdvancedRobot
 
         turnGunRight(angulo);
 
-        if (distancia < 70) {
-            fire(3);
-        } else if (distancia < 100) {
-            fire(2);
+        if (distancia < 100) {
+           setFire(3);
+        } else if (distancia >= 100 && distancia <= 249) {
+           setFire(2);
         } else {
-            fire(1);
-        }
-    }
+           setFire(1);
+		}
+	}
 
 	/**
 	 * onHitByBullet: What to do when you're hit by a bullet
