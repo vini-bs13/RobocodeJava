@@ -84,7 +84,7 @@ public class Megazord extends AdvancedRobot
             setFire(1);
         }
 		
-		setTurnRight(e.getBearing());
+		turnRight(e.getBearing());
 		setAhead(distancia * 0.3);
 		
     }
